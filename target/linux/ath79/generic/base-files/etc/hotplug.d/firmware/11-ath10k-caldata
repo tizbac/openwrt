@@ -7,7 +7,6 @@
 board=$(board_name)
 
 case "$FIRMWARE" in
-	ubnt,unifiac-iw|\
 "ath10k/pre-cal-pci-0000:00:00.0.bin")
 	case $board in
 	dlink,dir-842-c1|\

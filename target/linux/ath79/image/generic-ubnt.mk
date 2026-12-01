@@ -319,7 +319,7 @@ TARGET_DEVICES += ubnt_unifiac-pro
 define Device/ubnt_unifiac-iw
   $(Device/ubnt_unifiac)
   DEVICE_MODEL := UniFi AC IW
-  IMAGE_SIZE := 15859712
+  DEVICE_PACKAGES += kmod-usb2
   IMAGES += wipe.bin
   IMAGE/wipe.bin := $$(IMAGE/sysupgrade.bin) | pad-to 15859712
   SUPPORTED_DEVICES += unifiac-iw
