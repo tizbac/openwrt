@@ -126,6 +126,14 @@ define Device/ubnt_unifiac
   SOC := qca9563
   IMAGE_SIZE := 15488k
   DEVICE_PACKAGES := kmod-ath10k-ct ath10k-firmware-qca988x-ct
+  # Every UniFi AC board (Lite, LR, Mesh, Mesh Pro, Pro, IW, UK Ultra) has a
+  # 16 MiB flash whose "firmware" partition is 0x070000..0xf90000, i.e.
+  # 15488 KiB.  The wipe image is the sysupgrade image padded to that exact
+  # size so it can be written to the whole partition of a board that is
+  # already running (mtd write wipe.bin firmware): everything in the
+  # partition, old kernel, rootfs and sysupgrade metadata, is replaced.
+  IMAGES += wipe.bin
+  IMAGE/wipe.bin := $$(IMAGE/sysupgrade.bin) | pad-to 15859712
 endef
 
 define Device/ubnt-unifi-jffs2
