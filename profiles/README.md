@@ -7,6 +7,7 @@ Ready-to-use OpenWrt 25.12 configuration templates for the devices we ship.
 | `wg3526-unifi` | ramips / mt7621 | Zbtlink ZBT-WG3526 (16M) | `profiles/wg3526-unifi.config` |
 | `unifiac-iw` | ath79 / generic | Ubiquiti UniFi AC IW | `profiles/unifiac-iw.config` |
 | `unifiac-all` | ath79 / generic | UniFi AC IW, Pro, Mesh Pro, Lite, LR, Mesh, UK Ultra | `profiles/unifiac-all.config` |
+| `eap225` | ath79 / generic | TP-Link EAP225 v1/v3/v4, EAP225-Outdoor v1/v3, EAP225-Wall v2 | `profiles/eap225.config` |
 
 Both profiles include the custom `unifi` client package from the
 `etitech` feed (`feeds.conf.default`).
@@ -47,6 +48,10 @@ reboot
 ```
 
 Do not feed it to `sysupgrade`: the padding sits after the image metadata.
+
+The TP-Link EAP225 boards do not need a padded image: OpenWrt already builds
+`...-squashfs-factory.bin` for them, which is the image the stock TP-Link web
+interface accepts, i.e. the "flash it on a running AP" image.
 
 `profiles/wg3526-unifi-24.10.config` is the archived OpenWrt 24.10 config that
 the 25.12 template was derived from, and the `*-packages-*.txt` files are the
